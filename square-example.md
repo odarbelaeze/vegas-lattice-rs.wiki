@@ -64,12 +64,13 @@ The tags are completely optional, but good to illustrate the point hereby.
 
 ## Expanding the cell
 
-One of the core features of vegas lattice is the ability to  grow this small
+One of the core features of vegas lattice is the ability to grow this small
 latices into bigger ones. If the `json` representation above is saved to a
-`squared.json` file, one could issue the following command:
+[`squared.json`](examples/squared.json) file, one could issue the following
+command:
 
 ```bash
-$ vegas-lattice expand --x 3 --y 3 square.json
+$ vegas-lattice expand --x 3 --y 3 squared.json
 {
   "size": [ 3.0, 3.0, 1.0 ],
   "sites": [
@@ -107,3 +108,30 @@ $ vegas-lattice expand --x 3 --y 3 square.json
 ```
 
 Where I modified the output to better fit the screen.
+
+## Extending the concept to 3D
+
+As the eager reader can see, the concept is readily translatable two three
+dimensions, or many more dymensions for that matter, a cubic lattice would
+have just one more vertex in the vertices list.
+
+![cubic unit cell](images/cubic.png)
+
+This cubic cell can be represented by the lattice description:
+
+```json
+{
+    "size": [1, 1, 1],
+    "sites": [
+        {"kind": "blue", "position": [0, 0, 0]}
+    ],
+    "vertices": [
+        {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"]},
+        {"source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"]}
+        {"source": 0, "target": 0, "delta": [0, 0, 1], "tags": ["yellow"]}
+    ]
+}
+```
+
+This concept extend to any number of dimensions, however, for the sake of
+simplicity vegas lattice is limited to only work on three.
