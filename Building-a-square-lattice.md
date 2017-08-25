@@ -1,5 +1,3 @@
-# Building a square lattice
-
 ## Sites and size
 
 Let's first thing of the building blocks of a square lattice, well it's square,
