@@ -15,7 +15,7 @@ representation in vegas would start:
 {
     "size": [1, 1, 1],
     "sites": [
-        {"kind": "Blue", "position": [0, 0, 0]}
+        {"kind": "blue", "position": [0, 0, 0]}
     ],
     "vertices": []
 }
@@ -29,9 +29,81 @@ below:
 ![square lattice vertices](images/square-lattice-vertices.png)
 
 The vertices can also be seen as a motif as just stated, the unit cell
-contains to vertices one from the first site to the first site of the
-unitcell inmediately to the right, this is represented in vegas lattice as
+contains two vertices, one from the first site to the first site of the
+unitcell inmediately to the right, this is represented in vegas lattice as:
 
 ```json
 {"source": 0, "target": 0, "delta": [1, 0, 0]}
 ```
+
+The second vertex goes from the firs site of the unitcell, to the site
+inmediately above, this can be represented as:
+
+```json
+{"source": 0, "target": 0, "delta": [0, 1, 0]}
+```
+
+## Unitcell representation
+
+Now with the site and two vertices, the unitcell can be represented as:
+
+```json
+{
+    "size": [1, 1, 1],
+    "sites": [
+        {"kind": "blue", "position": [0, 0, 0]}
+    ],
+    "vertices": [
+        {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"]},
+        {"source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"]}
+    ]
+}
+```
+
+The tags are completely optional, but good to illustrate the point hereby.
+
+## Expanding the cell
+
+One of the core features of vegas lattice is the ability to  grow this small
+latices into bigger ones. If the `json` representation above is saved to a
+`squared.json` file, one could issue the following command:
+
+```bash
+$ vegas-lattice expand --x 3 --y 3 square.json
+{
+  "size": [ 3.0, 3.0, 1.0 ],
+  "sites": [
+    { "kind": "blue", "position": [ 0.0, 0.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 1.0, 0.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 2.0, 0.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 0.0, 1.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 1.0, 1.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 2.0, 1.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 0.0, 2.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 1.0, 2.0, 0.0 ], "tags": null },
+    { "kind": "blue", "position": [ 2.0, 2.0, 0.0 ], "tags": null }
+  ],
+  "vertices": [
+    { "source": 0, "target": 1, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 0, "target": 3, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 1, "target": 2, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 1, "target": 4, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 2, "target": 0, "delta": [ 1, 0, 0 ], "tags": [ "green" ] },
+    { "source": 2, "target": 5, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 3, "target": 4, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 3, "target": 6, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 4, "target": 5, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 4, "target": 7, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 5, "target": 3, "delta": [ 1, 0, 0 ], "tags": [ "green" ] },
+    { "source": 5, "target": 8, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
+    { "source": 6, "target": 7, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 6, "target": 0, "delta": [ 0, 1, 0 ], "tags": [ "red" ] },
+    { "source": 7, "target": 8, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
+    { "source": 7, "target": 1, "delta": [ 0, 1, 0 ], "tags": [ "red" ] },
+    { "source": 8, "target": 6, "delta": [ 1, 0, 0 ], "tags": [ "green" ] },
+    { "source": 8, "target": 2, "delta": [ 0, 1, 0 ], "tags": [ "red" ] }
+  ]
+}
+```
+
+Where I modified the output to better fit the screen.
