@@ -107,3 +107,9 @@ picture above.
 
 This one represents the honeycomb lattice on vegas lattice, feel free to
 [download this example](examples/honeycomb.json).
+
+## More complex lattice
+
+A similar analysis can be made for the Kagome lattice, that is shown bellow,
+
+![kagome unit cell](images/kagome.png)
