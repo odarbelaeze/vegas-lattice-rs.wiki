@@ -1,0 +1,17 @@
+{
+    "size": [1.7321, 3, 1],
+    "sites": [
+        {"kind": "blue", "position": [0, 0, 0]},
+        {"kind": "blue", "position": [0.866, 0.5, 0]},
+        {"kind": "blue", "position": [0.866, 1.5, 0]},
+        {"kind": "blue", "position": [0, 2, 0]}
+    ],
+    "vertices": [
+        {"source": 0, "target": 1, "delta": [0, 0, 0], "tags": ["purple"]},
+        {"source": 1, "target": 2, "delta": [0, 0, 0], "tags": ["green"]},
+        {"source": 2, "target": 3, "delta": [0, 0, 0], "tags": ["yellow"]},
+        {"source": 3, "target": 0, "delta": [0, 1, 0], "tags": ["crimson"]},
+        {"source": 1, "target": 0, "delta": [1, 0, 0], "tags": ["pink"]},
+        {"source": 2, "target": 3, "delta": [1, 0, 0], "tags": ["red"]}
+    ]
+}

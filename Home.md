@@ -6,3 +6,4 @@ research as they are a good representation of atoms and bonds.
 
 - [Roug specification](Roug-spec)
 - [Exampe: Basic square lattice](Building-a-square-lattice)
+- [Exampe: Advanced honeycomb lattice](Building-a-honeycomb-lattice)
