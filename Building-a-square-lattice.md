@@ -133,3 +133,9 @@ This cubic cell can be represented by the lattice description:
 
 This concept extend to any number of dimensions, however, for the sake of
 simplicity vegas lattice is limited to only work on three.
+
+## More complex lattice
+
+A similar analysis can be made for the Kagome lattice, that is shown bellow,
+
+![kagome unit cell](images/kagome.png)
