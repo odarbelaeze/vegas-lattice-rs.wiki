@@ -1,16 +1,16 @@
-Let's think about a more complex example such as the honeycomb lattice.
+Let's think about a more complex example: the honeycomb lattice.
 
 ## Thinking in terms of the unit cell
 
-The unitcell of a honeycomb lattice is the usual exagonal one with two sites
-on it, as shown bellow
+The unitcell of a honeycomb lattice is the usual hexagonal one with two sites
+on it, as shown below
 
 ![honeycomb lattice](images/honeycomb-unitcell.png)
 
 Although I made it so both sites have the same colors lets call the lower one
 `0` and the upper one `1`, the geometry of this system cannot be expressed in
 vegas lattice nowadays, since vegas-lattice does not support custom unit vectors
-just yet, the connections on the other side are straight forwartd,
+just yet. The connections on the other side are straight forward,
 
 ```json
 {
@@ -25,9 +25,9 @@ just yet, the connections on the other side are straight forwartd,
 ```
 
 To overcome the limitation of the unit cell having other than canonical unit
-vectors one can think of a centered cell, the unit cell above is not the only
+vectors one can think of a centered cell. The unit cell above is not the only
 possible figure that would fill all the space, it's just the one with less
-sites and vertices. One possible cell with cannonical unit cell vectors would
+sites and vertices. One possible cell with canonical unit cell vectors would
 be the one enclosed in the dotted rectangle.
 
 ## Thinking of the centered cell
