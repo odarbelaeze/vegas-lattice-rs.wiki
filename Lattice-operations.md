@@ -8,11 +8,12 @@ Vegas lattice.
 
 Usage:
     vegas-lattice check [<input>]
-    vegas-lattice compress [<input>]
+    vegas-lattice pretty [<input>]
     vegas-lattice drop [-x -y -z] [<input>]
     vegas-lattice expand [--x=<x> --y=<y> --z=<z>] [<input>]
+    vegas-lattice alloy <source> (<target> <ratio>)... [<input>]
     vegas-lattice mask [--ppu=<ppu>] <mask> [<input>]
-    vegas-lattice into xyz [<input>]
+    vegas-lattice into (xyz|tsv) [<input>]
     vegas-lattice (-h | --help)
     vegas-lattice --version
 
@@ -20,11 +21,12 @@ Options:
     -p --ppu=<ppu>  Pixels per unit [default: 10].
     -h --help       Show this message.
     --version       Show version and exit.
+Vegas lattice.
 ```
 
 ## Most basic operations
 
-The most basic operations are `check` and `compress`.
+The most basic operations are `check` and `pretty`.
 
 The first one checks that a lattice input adheres to the lattice spec, it
 would only complain about two things:
@@ -51,8 +53,9 @@ An example of invalid vertices can be seen bellow:
 the bad vertex is referencing the site `1` but only the the index `0` can be
 addressed in the sites array.
 
-The second operation, `compress` just compresses a lattice representation by
-removing all withespace.
+The second operation, `pretty` just prints the lattice in a human friendly representation,
+by default, `vegas-lattice` will try to optimize for space by removing all withespace in
+the lattice representation.
 
 ## Expand operation
 
