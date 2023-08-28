@@ -10,7 +10,7 @@ Usage:
     vegas-lattice check [<input>]
     vegas-lattice pretty [<input>]
     vegas-lattice drop [-x -y -z] [<input>]
-    vegas-lattice expand [--x=<x> --y=<y> --z=<z>] [<input>]
+    vegas-lattice expand [--along-x=<x> --along-y=<y> --along-z=<z>] [<input>]
     vegas-lattice alloy <source> (<target> <ratio>)... [<input>]
     vegas-lattice mask [--ppu=<ppu>] <mask> [<input>]
     vegas-lattice into (xyz|tsv) [<input>]
@@ -21,7 +21,6 @@ Options:
     -p --ppu=<ppu>  Pixels per unit [default: 10].
     -h --help       Show this message.
     --version       Show version and exit.
-Vegas lattice.
 ```
 
 ## Most basic operations
@@ -65,7 +64,7 @@ example, if you take a [cubic lattice](examples/cubic.json) and apply the
 following operation:
 
 ```bash
-$ vegas-lattice expand cubic.json --x 2 --y 2 --z 2
+$ vegas-lattice expand cubic.json --along-x 2 --along-y 2 --along-z 2
 ...
 ```
 
@@ -83,7 +82,7 @@ you want to _drop_ this behavour you can use the `drop` operation. Let's remove
 the periodic boundary conditions of the cubic lattice example we did before:
 
 ```bash
-$ vegas-lattice expand cubic.json --x 2 --y 2 --z 2 | vegas-lattice drop -xy
+$ vegas-lattice expand cubic.json --along-x 2 --along-y 2 --along-z 2 | vegas-lattice drop -xy
 ...
 ```
 
@@ -104,7 +103,7 @@ you use this [pattern](images/stripes.png),
 And then apply it to a big lattice, using the following command:
 
 ```bash
-$ vegas-lattice expand honeycomb.json --x 300 --y 200 \
+$ vegas-lattice expand honeycomb.json --along-x 300 --along-y 200 \
 | vegas-lattice mask stripes.png
 ...
 ```
@@ -126,7 +125,7 @@ build a vegas lattice representation. A little example of the `into xyz`
 operation.
 
 ```bash
-$ vl expand --x 2 examples/honeycomb.json | vl into xyz
+$ vl expand --along-x 2 examples/honeycomb.json | vl into xyz
 0 0 0 blue
 0.866 0.5 0 blue
 0.866 1.5 0 blue
