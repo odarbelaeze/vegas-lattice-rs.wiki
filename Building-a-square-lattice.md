@@ -68,7 +68,7 @@ latices into bigger ones. If the `json` representation above is saved to a
 command:
 
 ```bash
-$ vegas-lattice expand --x 3 --y 3 squared.json
+$ vegas-lattice expand --along-x 3 --along-y 3 squared.json
 {
   "size": [ 3.0, 3.0, 1.0 ],
   "sites": [
