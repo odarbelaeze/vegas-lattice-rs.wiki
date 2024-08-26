@@ -1,11 +1,9 @@
 {
-    "size": [1, 1, 1],
-    "sites": [
-        {"kind": "blue", "position": [0, 0, 0]}
-    ],
-    "vertices": [
-        {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"]},
-        {"source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"]},
-        {"source": 0, "target": 0, "delta": [0, 0, 1], "tags": ["yellow"]}
-    ]
+  "size": [1, 1, 1],
+  "sites": [{ "kind": "blue", "position": [0, 0, 0] }],
+  "vertices": [
+    { "source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"] },
+    { "source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"] },
+    { "source": 0, "target": 0, "delta": [0, 0, 1], "tags": ["yellow"] }
+  ]
 }

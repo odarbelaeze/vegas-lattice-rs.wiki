@@ -4,23 +4,28 @@ cli:
 
 ```bash
 $ vegas-lattice --help
-Vegas lattice.
+Vegas lattice helps you manipulate lattice structures.
 
-Usage:
-    vegas-lattice check [<input>]
-    vegas-lattice pretty [<input>]
-    vegas-lattice drop [-x -y -z] [<input>]
-    vegas-lattice expand [--along-x=<x> --along-y=<y> --along-z=<z>] [<input>]
-    vegas-lattice alloy <source> (<target> <ratio>)... [<input>]
-    vegas-lattice mask [--ppu=<ppu>] <mask> [<input>]
-    vegas-lattice into (xyz|tsv) [<input>]
-    vegas-lattice (-h | --help)
-    vegas-lattice --version
+Usage: vegas-lattice <COMMAND>
+
+Commands:
+  sc      Simple cubic lattice
+  bcc     Body centered cubic lattice
+  check   Check lattice
+  pretty  Pretty print lattice
+  drop    Drop periodic boundary conditions
+  expand  Expand lattice
+  alloy   Alloy lattice
+  mask    Mask lattice
+  into    Convert lattice into a different format
+  help    Print this message or the help of the given subcommand(s)
 
 Options:
-    -p --ppu=<ppu>  Pixels per unit [default: 10].
-    -h --help       Show this message.
-    --version       Show version and exit.
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
 ```
 
 ## Most basic operations
@@ -38,14 +43,12 @@ An example of invalid vertices can be seen bellow:
 
 ```json
 {
-    "size": [1, 1, 1],
-    "sites": [
-        {"kind": "A", "position": [0, 0, 0]}
-    ],
-    "vertices": [
-        {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["good"]},
-        {"source": 0, "target": 1, "delta": [0, 1, 0], "tags": ["bad"]}
-    ]
+  "size": [1, 1, 1],
+  "sites": [{ "kind": "A", "position": [0, 0, 0] }],
+  "vertices": [
+    { "source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["good"] },
+    { "source": 0, "target": 1, "delta": [0, 1, 0], "tags": ["bad"] }
+  ]
 }
 ```
 
@@ -126,12 +129,13 @@ operation.
 
 ```bash
 $ vl expand --along-x 2 examples/honeycomb.json | vl into xyz
-0 0 0 blue
-0.866 0.5 0 blue
-0.866 1.5 0 blue
-0 2 0 blue
-1.7321 0 0 blue
-2.5981 0.5 0 blue
-2.5981 1.5 0 blue
-1.7321 2 0 blue
+blue 0 0 0
+blue 0.866 0.5 0
+blue 0.866 1.5 0
+blue 0 2 0
+blue 1.7321 0 0
+blue 2.5981 0.5 0
+blue 2.5981 1.5 0
+blue 1.7321 2 0
 ```
+

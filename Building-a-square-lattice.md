@@ -11,11 +11,9 @@ representation in vegas would start:
 
 ```json
 {
-    "size": [1, 1, 1],
-    "sites": [
-        {"kind": "blue", "position": [0, 0, 0]}
-    ],
-    "vertices": []
+  "size": [1, 1, 1],
+  "sites": [{ "kind": "blue", "position": [0, 0, 0] }],
+  "vertices": []
 }
 ```
 
@@ -31,14 +29,14 @@ contains two vertices, one from the first site to the first site of the
 unitcell inmediately to the right, this is represented in vegas lattice as:
 
 ```json
-{"source": 0, "target": 0, "delta": [1, 0, 0]}
+{ "source": 0, "target": 0, "delta": [1, 0, 0] }
 ```
 
 The second vertex goes from the firs site of the unitcell, to the site
 inmediately above, this can be represented as:
 
 ```json
-{"source": 0, "target": 0, "delta": [0, 1, 0]}
+{ "source": 0, "target": 0, "delta": [0, 1, 0] }
 ```
 
 ## Unitcell representation
@@ -47,14 +45,12 @@ Now with the site and two vertices, the unitcell can be represented as:
 
 ```json
 {
-    "size": [1, 1, 1],
-    "sites": [
-        {"kind": "blue", "position": [0, 0, 0]}
-    ],
-    "vertices": [
-        {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"]},
-        {"source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"]}
-    ]
+  "size": [1, 1, 1],
+  "sites": [{ "kind": "blue", "position": [0, 0, 0] }],
+  "vertices": [
+    { "source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"] },
+    { "source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"] }
+  ]
 }
 ```
 
@@ -133,3 +129,4 @@ This cubic cell can be represented by the lattice description:
 
 This concept extend to any number of dimensions, however, for the sake of
 simplicity vegas lattice is limited to only work on three.
+
