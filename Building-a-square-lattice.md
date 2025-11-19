@@ -5,49 +5,48 @@ as you can se here:
 
 ![square lattice](images/square-lattice.png)
 
-However it can be seen as just a little dot inside the square, and that
-repeated trough the space, if we assume the side of the square is 1, our lattice
+However it can be seen as just a little dot inside the square, and that repeated
+trough the space, if we assume the side of the square is 1, our lattice
 representation in vegas would start:
 
 ```json
 {
   "size": [1, 1, 1],
   "sites": [{ "kind": "blue", "position": [0, 0, 0] }],
-  "vertices": []
+  "edges": []
 }
 ```
 
-## Vertices
+## Edges
 
-Then what about the vertices, the vertices can also be sen as a motif as shown
-below:
+Then what about the edges, the edges can also be sen as a motif as shown below:
 
-![square lattice vertices](images/square-lattice-vertices.png)
+![square lattice edges](images/square-lattice-edges.png)
 
-The vertices can also be seen as a motif as just stated, the unit cell
-contains two vertices, one from the first site to the first site of the
-unitcell inmediately to the right, this is represented in vegas lattice as:
+The edges can also be seen as a motif as just stated, the unit cell contains two
+edges, one from the first site to the first site of the unit cell immediately to
+the right, this is represented in vegas lattice as:
 
 ```json
 { "source": 0, "target": 0, "delta": [1, 0, 0] }
 ```
 
-The second vertex goes from the firs site of the unitcell, to the site
-inmediately above, this can be represented as:
+The second edge goes from the firs site of the unit cell, to the site
+immediately above, this can be represented as:
 
 ```json
 { "source": 0, "target": 0, "delta": [0, 1, 0] }
 ```
 
-## Unitcell representation
+## Unit cell representation
 
-Now with the site and two vertices, the unitcell can be represented as:
+Now with the site and two edges, the unit cell can be represented as:
 
 ```json
 {
   "size": [1, 1, 1],
   "sites": [{ "kind": "blue", "position": [0, 0, 0] }],
-  "vertices": [
+  "edges": [
     { "source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"] },
     { "source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"] }
   ]
@@ -78,7 +77,7 @@ $ vegas-lattice expand --along-x 3 --along-y 3 squared.json
     { "kind": "blue", "position": [ 1.0, 2.0, 0.0 ], "tags": null },
     { "kind": "blue", "position": [ 2.0, 2.0, 0.0 ], "tags": null }
   ],
-  "vertices": [
+  "edges": [
     { "source": 0, "target": 1, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
     { "source": 0, "target": 3, "delta": [ 0, 0, 0 ], "tags": [ "red" ] },
     { "source": 1, "target": 2, "delta": [ 0, 0, 0 ], "tags": [ "green" ] },
@@ -106,8 +105,8 @@ Where I modified the output to better fit the screen.
 ## Extending the concept to 3D
 
 As the eager reader can see, the concept is readily translatable two three
-dimensions, or many more dymensions for that matter, a cubic lattice would
-have just one more vertex in the vertices list.
+dimensions, or many more dimensions for that matter, a cubic lattice would
+have just one more edge in the edge list.
 
 ![cubic unit cell](images/cubic.png)
 
@@ -119,7 +118,7 @@ This cubic cell can be represented by the lattice description:
     "sites": [
         {"kind": "blue", "position": [0, 0, 0]}
     ],
-    "vertices": [
+    "edges": [
         {"source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["green"]},
         {"source": 0, "target": 0, "delta": [0, 1, 0], "tags": ["red"]}
         {"source": 0, "target": 0, "delta": [0, 0, 1], "tags": ["yellow"]}
@@ -129,4 +128,3 @@ This cubic cell can be represented by the lattice description:
 
 This concept extend to any number of dimensions, however, for the sake of
 simplicity vegas lattice is limited to only work on three.
-

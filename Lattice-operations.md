@@ -4,65 +4,63 @@ cli:
 
 ```bash
 $ vegas-lattice --help
-Vegas lattice helps you manipulate lattice structures.
+CLI and library to work with lattices
 
 Usage: vegas-lattice <COMMAND>
 
 Commands:
-  sc      Simple cubic lattice
-  bcc     Body centered cubic lattice
+  sc      Create a simple cubic lattice
+  bcc     Create a body centered cubic lattice
+  fcc     Create a face centered cubic lattice
   check   Check lattice
   pretty  Pretty print lattice
   drop    Drop periodic boundary conditions
   expand  Expand lattice
-  alloy   Alloy lattice
-  mask    Mask lattice
+  alloy   Create an alloy
+  mask    Apply a mask
   into    Convert lattice into a different format
   help    Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help
-          Print help (see a summary with '-h')
-
-  -V, --version
-          Print version
+  -h, --help     Print help
+  -V, --version  Print version
 ```
 
 ## Most basic operations
 
 The most basic operations are `check` and `pretty`.
 
-The first one checks that a lattice input adheres to the lattice spec, it
-would only complain about two things:
+The first one checks that a lattice input adheres to the lattice spec, it would
+only complain about two things:
 
-1. The size in the lattice file has negative values (altough this constrain
-   can be droped in the future)
-2. There are vertices referencing inexisting sites.
+1. The size in the lattice file has negative values (although this constrain can
+   be dropped in the future)
+2. There are edges referencing non existent sites.
 
-An example of invalid vertices can be seen bellow:
+An example of invalid edges can be seen bellow:
 
 ```json
 {
   "size": [1, 1, 1],
   "sites": [{ "kind": "A", "position": [0, 0, 0] }],
-  "vertices": [
+  "edges": [
     { "source": 0, "target": 0, "delta": [1, 0, 0], "tags": ["good"] },
     { "source": 0, "target": 1, "delta": [0, 1, 0], "tags": ["bad"] }
   ]
 }
 ```
 
-the bad vertex is referencing the site `1` but only the the index `0` can be
+the bad edge is referencing the site `1` but only the the index `0` can be
 addressed in the sites array.
 
-The second operation, `pretty` just prints the lattice in a human friendly representation,
-by default, `vegas-lattice` will try to optimize for space by removing all withespace in
-the lattice representation.
+The second operation, `pretty` just prints the lattice in a human friendly
+representation, by default, `vegas-lattice` will try to optimize for space by
+removing all whitespace in the lattice representation.
 
 ## Expand operation
 
 The most crucial operation to vegas lattice is expand, this is the one that
-takes a lattice (usually a unitcell) and expands it to a bigger lattice, for
+takes a lattice (usually a unit cell) and expands it to a bigger lattice, for
 example, if you take a [cubic lattice](examples/cubic.json) and apply the
 following operation:
 
@@ -78,14 +76,15 @@ operation:
 
 ## What's drop all about?
 
-Well, as you saw in the expand operation, we keep the vertices that have a
-delta those belong to neighboring cells and can be interpreted as periodic
-boundary conditions, they also allow for future expansions of the lattice, if
-you want to _drop_ this behavour you can use the `drop` operation. Let's remove
-the periodic boundary conditions of the cubic lattice example we did before:
+Well, as you saw in the expand operation, we keep the edges that have a delta
+those belong to neighboring cells and can be interpreted as periodic boundary
+conditions, they also allow for future expansions of the lattice, if you want to
+_drop_ this behavior you can use the `drop` operation. Let's remove the periodic
+boundary conditions of the cubic lattice example we did before:
 
 ```bash
-$ vegas-lattice expand cubic.json --along-x 2 --along-y 2 --along-z 2 | vegas-lattice drop -xy
+$ vegas-lattice expand cubic.json --along-x 2 --along-y 2 --along-z 2 \
+    | vegas-lattice drop -xy
 ...
 ```
 
@@ -98,8 +97,8 @@ boundary conditions are kept in `z`:
 
 I wont go much into the details of the mask command, because is meant for nano
 structure building rather than operation over lattices per se, this command
-allows you to delete sites according to a pattern encoded on a png image, if
-you use this [pattern](images/stripes.png),
+allows you to delete sites according to a pattern encoded on a png image, if you
+use this [pattern](images/stripes.png),
 
 ![pattern](images/stripes.png)
 
@@ -107,7 +106,7 @@ And then apply it to a big lattice, using the following command:
 
 ```bash
 $ vegas-lattice expand honeycomb.json --along-x 300 --along-y 200 \
-| vegas-lattice mask stripes.png
+    | vegas-lattice mask stripes.png
 ...
 ```
 
@@ -115,13 +114,13 @@ you will end up with something like this:
 
 ![pattern](images/points.png)
 
-All the vertices are kept consistent, the sites are kept with a probability
-equal to the alpha of the image over the site.
+All the edges are kept consistent, the sites are kept with a probability equal
+to the alpha of the image over the site.
 
 ## Filetype operations
 
 The idea of vegas lattice is to be inter operable with many other software
-products, thats why many `into` commands will be written, these transform a
+products, that's why many `into` commands will be written, these transform a
 vegas lattice representation into other formats for further processing, they
 will be complemented by `from` commands that provided enough information will
 build a vegas lattice representation. A little example of the `into xyz`
@@ -138,4 +137,3 @@ blue 2.5981 0.5 0
 blue 2.5981 1.5 0
 blue 1.7321 2 0
 ```
-

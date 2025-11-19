@@ -2,10 +2,10 @@ Let's think about a more complex example: the honeycomb lattice.
 
 ## Thinking in terms of the unit cell
 
-The unitcell of a honeycomb lattice is the usual hexagonal one with two sites
+The unit cell of a honeycomb lattice is the usual hexagonal one with two sites
 on it, as shown below
 
-![honeycomb lattice](images/honeycomb-unitcell.png)
+![honeycomb lattice](images/honeycomb-unit-cell.png)
 
 Although I made it so both sites have the same colors lets call the lower one
 `0` and the upper one `1`, the geometry of this system cannot be expressed in
@@ -16,7 +16,7 @@ just yet. The connections on the other side are straight forward,
 {
     "size": ...,
     "sites": ...,
-    "vertices": [
+    "edges": [
         {"source": 0, "target": 1, "delta": [0, 0, 0], "tags": ["red"]}
         {"source": 1, "target": 0, "delta": [1, 0, 0], "tags": ["green"]}
         {"source": 1, "target": 0, "delta": [0, 1, 0], "tags": ["yellow"]}
@@ -26,9 +26,9 @@ just yet. The connections on the other side are straight forward,
 
 To overcome the limitation of the unit cell having other than canonical unit
 vectors one can think of a centered cell. The unit cell above is not the only
-possible figure that would fill all the space, it's just the one with less
-sites and vertices. One possible cell with canonical unit cell vectors would
-be the one enclosed in the dotted rectangle.
+possible figure that would fill all the space, it's just the one with less sites
+and edges. One possible cell with canonical unit cell vectors would be the one
+enclosed in the dotted rectangle.
 
 ## Thinking of the centered cell
 
@@ -37,24 +37,24 @@ shown bellow:
 
 ![honeycomb centered lattice](images/honeycomb-centered.png)
 
-This unitcell is considerably more complex, 4 sites instead of 2, and 6
-vertices instead of 3, plus the size and positions of the atoms are
-considerably harder to compute. On the other hand, it can be represented by
-vegas lattice, and also fills the space in a rectangle rather than a
-parallelogram, this can be desired to save some cuts and achieve periodic
-boudary conditions in certain geometries.
+This unit cell is considerably more complex, 4 sites instead of 2, and 6 edges
+instead of 3, plus the size and positions of the atoms are considerably harder
+to compute. On the other hand, it can be represented by vegas lattice, and also
+fills the space in a rectangle rather than a parallelogram, this can be desired
+to save some cuts and achieve periodic boundary conditions in certain
+geometries.
 
 ## Size and sites
 
-Well, the size and positions of the sites can be easily computed using the
-side of the hexagon as the unit, this way, the size in `x` would be
-`2 * cos(30)` and the size in `y` would be just plain old `3`, this way,
+Well, the size and positions of the sites can be easily computed using the side
+of the hexagon as the unit, this way, the size in `x` would be `2 * cos(30)` and
+the size in `y` would be just plain old `3`, this way,
 
 ```json
 {
     "size": [1.7321, 3, 1],
     "sites": ...,
-    "vertices": ...
+    "edges": ...
 }
 ```
 
@@ -69,21 +69,21 @@ To locate the sites, we'll start for the lower in `y` and go up,
         {"kind": "blue", "position": [0.866, 1.5, 0]},
         {"kind": "blue", "position": [0, 2, 0]}
     ],
-    "vertices": ...
+    "edges": ...
 }
 ```
 
-Notice that, the positions of the sites are not a fraction of the size, but
-are _real_ coordinates contained within the size of the cell, coordinates
-bigger than the size or negative are also allowed though discouraged, since
-is harder to reason about them.
+Notice that, the positions of the sites are not a fraction of the size, but are
+_real_ coordinates contained within the size of the cell, coordinates bigger
+than the size or negative are also allowed though discouraged, since is harder
+to reason about them.
 
-## Up to the vertices,
+## Up to the edges
 
-Now computing the vertices seems easier, it's important to remember that the
+Now computing the edges seems easier, it's important to remember that the
 `source` and `target` parameters need to keep the same ordering as the sites,
-I'll put optional tags to make it easier for the reader to relate to the
-picture above.
+I'll put optional tags to make it easier for the reader to relate to the picture
+above.
 
 ```json
 {
@@ -94,7 +94,7 @@ picture above.
     { "kind": "blue", "position": [0.866, 1.5, 0] },
     { "kind": "blue", "position": [0, 2, 0] }
   ],
-  "vertices": [
+  "edges": [
     { "source": 0, "target": 1, "delta": [0, 0, 0], "tags": ["purple"] },
     { "source": 1, "target": 2, "delta": [0, 0, 0], "tags": ["green"] },
     { "source": 2, "target": 3, "delta": [0, 0, 0], "tags": ["yellow"] },
@@ -113,4 +113,3 @@ This one represents the honeycomb lattice on vegas lattice, feel free to
 A similar analysis can be made for the Kagome lattice, that is shown bellow,
 
 ![kagome unit cell](images/kagome.png)
-
